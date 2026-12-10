@@ -11,6 +11,7 @@ A bookmarklet that turns a [LyricFind](https://lyrics.lyricfind.com) song page i
 - Sets a stanza that repeats exactly in italics, with "again" in the margin, the way poetry books mark a refrain.
 - Lets you tap any line to write a margin note. Notes are saved in your browser's local storage, per song.
 - Has A− / A+ for text size, a day/night switch, and Esc or Close to return to the page.
+- Prints a clean lyric sheet: black on white, verses never split across pages, and a wide right margin for pencil marks, like a singer's studio sheet. Margin notes print beneath their lines.
 
 It only changes what's on your screen. The lyrics still come from LyricFind, and nothing is sent anywhere.
 

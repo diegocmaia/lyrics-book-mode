@@ -60,10 +60,25 @@ p{margin:0}
 .fin{text-align:center;color:var(--soft);font:600 24px Cormorant,Georgia,serif;margin-top:60px}
 .fin small{display:block;font:15px Newsreader,Georgia,serif;margin-top:16px}
 @media(max-width:640px){.st{grid-template-columns:minmax(0,1fr);gap:0}.mg{text-align:left}.mg:empty{display:none}.rf p{padding-left:1em}}
+@media print{
+.pg,.pg.dk,.pg.lt{--bg:#fff;--ink:#111;--soft:#555;--rule:#bbb;--rose:#444;position:static;overflow:visible;background:#fff;color:#111}
+.bk{max-width:none;padding:0}
+.tl,.fin small,.ed{display:none}
+header{display:block;margin-bottom:10mm;padding-bottom:5mm}
+h1{font-size:40pt}
+.by{font-size:13pt;margin-top:2mm}
+.po{font-size:13pt!important;line-height:1.75;max-width:64%}
+.st{grid-template-columns:20mm minmax(0,1fr);gap:6mm;margin-bottom:1.3em;break-inside:avoid}
+.mg{font-size:9pt;text-align:right}
+.ln:hover{background:none}
+.ln.nt{background:none;text-decoration:underline;text-decoration-color:#999;text-underline-offset:3px}
+.no{font-size:10pt;border-left-color:#999}
+.fin{margin-top:8mm;font-size:16pt}
+}
 </style>
 <div class="pg" role="dialog" aria-label="Book mode"><div class="bk">
 <header><div><h1>${esc(title)}</h1>${artist?`<p class="by">${esc(artist)}</p>`:''}</div>
-<div class="tl"><button id="sm" aria-label="Smaller text">A&minus;</button><button id="bg" aria-label="Larger text">A+</button><button id="th" aria-label="Switch light or dark">&#9680;</button><button id="x" aria-label="Close book mode">Close</button></div></header>
+<div class="tl"><button id="sm" aria-label="Smaller text">A&minus;</button><button id="bg" aria-label="Larger text">A+</button><button id="th" aria-label="Switch light or dark">&#9680;</button><button id="pr" aria-label="Print this song">Print</button><button id="x" aria-label="Close book mode">Close</button></div></header>
 <article class="po">${body}</article>
 <div class="fin">&#10087;<small>Tap a line to write in the margin. Esc or Close returns to the page.</small></div>
 </div></div>`;
@@ -78,7 +93,11 @@ const size=d=>{fs=Math.max(16,Math.min(30,fs+d));po.style.fontSize=fs+'px';save(
 root.getElementById('sm').onclick=()=>size(-1);
 root.getElementById('bg').onclick=()=>size(1);
 let dk=dark;root.getElementById('th').onclick=()=>{dk=!dk;pg.classList.toggle('dk',dk);pg.classList.toggle('lt',!dk);};
-const close=()=>{ov.remove();document.documentElement.style.overflow='';document.removeEventListener('keydown',esck,true);};
+const ps=document.createElement('style');ps.id='bookmode-print';
+ps.textContent='@media print{@page{margin:18mm 16mm}html,body{overflow:visible!important;height:auto!important;background:#fff!important}body>*:not(#'+ID+'){display:none!important}}';
+document.head.appendChild(ps);
+root.getElementById('pr').onclick=()=>{commit();window.print();};
+const close=()=>{ov.remove();ps.remove();document.documentElement.style.overflow='';document.removeEventListener('keydown',esck,true);};
 const esck=e=>{if(e.key==='Escape'&&!root.querySelector('.ed'))close();};
 root.getElementById('x').onclick=close;
 document.addEventListener('keydown',esck,true);

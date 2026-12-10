@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Book mode for lyrics</title>
-<meta name="claude:search" content="An install page for Book mode, a bookmarklet that turns a LyricFind lyrics page into a quiet, typeset page like a poetry book. It explains how to add it to a desktop bookmarks bar or to Safari on iPhone, and how to use it. It looks like a page from a small poetry book, with a drawing of the reading view.">
+<meta name="claude:search" content="An install page for Book mode, a bookmarklet that turns a LyricFind lyrics page into a quiet, typeset page like a poetry book. It explains how to add it to a desktop bookmarks bar or to Safari on iPhone, and how to use it. It looks like a page from a small poetry book, with a drawing of the reading view. Book mode can also print a clean lyric sheet with room for pencil notes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
@@ -35,7 +35,7 @@ h2{font:600 30px/1.1 "Cormorant",Georgia,serif;margin:0 0 14px}
 ol{margin:0;padding-left:1.3em}
 li{margin:0 0 10px;padding-left:4px}
 li::marker{color:var(--rose);font-style:italic}
-.use{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;background:var(--field);border:1px solid var(--rule);border-radius:14px;padding:clamp(20px,3vw,32px)}
+.use{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;background:var(--field);border:1px solid var(--rule);border-radius:14px;padding:clamp(20px,3vw,32px)}
 .use h3{font:italic 500 18px/1.3 "Newsreader",Georgia,serif;margin:0 0 6px;color:var(--rose)}
 .use p{margin:0;font-size:16px}
 .code{grid-column:1/-1}
@@ -92,6 +92,7 @@ button{font:500 16px/1 "Newsreader",Georgia,serif;color:var(--ink);background:tr
 <div class="use">
 <div><h3>Reading</h3><p>Scroll at your own pace. A&minus; and A+ set the text size; &#9680; switches between day and night paper.</p></div>
 <div><h3>Notes</h3><p>Tap any line to write beside it. Notes stay in your browser, on that song, for next time.</p></div>
+<div><h3>Printing</h3><p>Tap Print for a clean sheet: black ink on white, verses kept whole, and a wide right margin for pencil marks. Your notes print beneath their lines.</p></div>
 <div><h3>Leaving</h3><p>Press Esc, tap Close, or tap the bookmark again to return to the normal page.</p></div>
 </div>
 <div class="code">
