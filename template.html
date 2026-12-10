@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book mode for lyrics</title>
+<meta name="claude:search" content="An install page for Book mode, a bookmarklet that turns a LyricFind lyrics page into a quiet, typeset page like a poetry book. It explains how to add it to a desktop bookmarks bar or to Safari on iPhone, and how to use it. It looks like a page from a small poetry book, with a drawing of the reading view.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE  calm and personal, a small tool for reading songs like poems
+   IDEA   the colophon page of a poetry book, explaining how to read it
+   PICTURE a drawn open page in book mode beside the bookmark you drag
+   COLOUR white paper and deep plum ink by day, warm night brown by night, soft rose for the one thing to do
+   TYPE   Cormorant titles, Newsreader text
+   LAYOUT title and drag button left, drawn page right on a laptop; stacked title, page, button on a phone; steps in two columns below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17120f);--ink:light-dark(#2a1630,#efe6dc);--soft:light-dark(#7d6a80,#a89a8e);--rule:light-dark(#ece4ec,#2d241f);--rose:light-dark(#c2456b,#f08aa6);--field:light-dark(#faf6fa,#1f1915);--bar:light-dark(#d9cdda,#4a3d36)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Newsreader",Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(36px,7vw,96px) max(5vw,16px) 96px}
+.top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+h1{font:600 clamp(46px,7vw,76px)/1.02 "Cormorant",Georgia,serif;letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}
+.lede{font-size:19px;color:var(--soft);margin:0 0 30px;max-width:30em}
+.bm{display:inline-flex;align-items:center;gap:10px;background:var(--rose);color:#fff;text-decoration:none;font:500 18px/1 "Newsreader",Georgia,serif;padding:0 24px;min-height:52px;border-radius:28px;cursor:grab;box-shadow:0 2px 0 color-mix(in srgb,var(--rose) 60%,#000)}
+.bm:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.drag{font-style:italic;color:var(--soft);font-size:15px;margin:12px 0 0}
+.fig{position:relative;aspect-ratio:4/5;max-height:520px;margin-left:auto;width:100%}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px);margin-top:clamp(48px,7vw,88px);padding-top:clamp(32px,4vw,48px);border-top:1px solid var(--rule)}
+h2{font:600 30px/1.1 "Cormorant",Georgia,serif;margin:0 0 14px}
+ol{margin:0;padding-left:1.3em}
+li{margin:0 0 10px;padding-left:4px}
+li::marker{color:var(--rose);font-style:italic}
+.use{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;background:var(--field);border:1px solid var(--rule);border-radius:14px;padding:clamp(20px,3vw,32px)}
+.use h3{font:italic 500 18px/1.3 "Newsreader",Georgia,serif;margin:0 0 6px;color:var(--rose)}
+.use p{margin:0;font-size:16px}
+.code{grid-column:1/-1}
+details{border-top:1px solid var(--rule);padding-top:18px}
+summary{cursor:pointer;font:italic 17px "Newsreader",Georgia,serif;color:var(--soft);min-height:44px;display:flex;align-items:center}
+textarea{width:100%;height:120px;margin:10px 0;font:13px/1.4 ui-monospace,Menlo,monospace;color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:8px;padding:12px;resize:vertical;overflow-wrap:anywhere}
+button{font:500 16px/1 "Newsreader",Georgia,serif;color:var(--ink);background:transparent;border:1px solid var(--soft);border-radius:22px;min-height:44px;padding:0 18px;cursor:pointer}
+.note{font-size:15px;color:var(--soft);margin-top:36px}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.fig{max-height:380px;aspect-ratio:5/4;order:2}.cta{order:3}.steps,.use{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section class="top">
+<div class="cta">
+<h1>Read lyrics like a book</h1>
+<p class="lede">Book mode is a bookmark you tap on a LyricFind lyrics page. It clears the ads and menus and sets the song like a poem: serif type, stanza spacing, refrains in italics, and room in the margin for your own notes.</p>
+<a class="bm" id="bm" href="__BM__" title="Drag me to your bookmarks bar">&#10087; Book mode</a>
+<p class="drag">Drag this button to your bookmarks bar.</p>
+</div>
+<div class="fig" aria-hidden="true">
+<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet">
+<rect x="34" y="24" width="352" height="468" rx="10" fill="var(--rule)"/>
+<rect x="22" y="12" width="352" height="468" rx="10" fill="var(--bg)" stroke="var(--rule)" stroke-width="2"/>
+<text x="62" y="92" font-family="Cormorant,Georgia,serif" font-weight="600" font-size="52" fill="var(--ink)">Loud</text>
+<text x="64" y="120" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="15" fill="var(--soft)">Olivia Dean</text>
+<line x1="62" y1="140" x2="334" y2="140" stroke="var(--rule)" stroke-width="2"/>
+<g id="lines"></g>
+<text x="58" y="353" text-anchor="end" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="11" fill="var(--soft)">again</text>
+<path d="M300 300 q22 -6 34 10" fill="none" stroke="var(--rose)" stroke-width="1.6"/>
+<text x="300" y="296" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="12" fill="var(--rose)" text-anchor="middle">a note</text>
+</svg>
+</div>
+</section>
+
+<section class="steps">
+<div>
+<h2>On a computer</h2>
+<ol>
+<li>Show your bookmarks bar: <i>Cmd+Shift+B</i> in Chrome, or View &rsaquo; Show Favorites Bar in Safari.</li>
+<li>Drag the <i>Book mode</i> button above onto the bar.</li>
+<li>Open a song on LyricFind and click <i>Book mode</i>.</li>
+</ol>
+</div>
+<div>
+<h2>On iPhone or iPad</h2>
+<ol>
+<li>Tap <i>Copy the code</i> at the bottom of this page.</li>
+<li>In Safari, bookmark any page, then go to Bookmarks, tap Edit, and open the new bookmark.</li>
+<li>Rename it <i>Book mode</i>, clear the address, paste the code and save.</li>
+<li>On a LyricFind song, tap the address bar and choose <i>Book mode</i> from your bookmarks.</li>
+</ol>
+</div>
+<div class="use">
+<div><h3>Reading</h3><p>Scroll at your own pace. A&minus; and A+ set the text size; &#9680; switches between day and night paper.</p></div>
+<div><h3>Notes</h3><p>Tap any line to write beside it. Notes stay in your browser, on that song, for next time.</p></div>
+<div><h3>Leaving</h3><p>Press Esc, tap Close, or tap the bookmark again to return to the normal page.</p></div>
+</div>
+<div class="code">
+<details>
+<summary>The code, for installing by hand</summary>
+<textarea id="code" readonly spellcheck="false"></textarea>
+<button id="copy" type="button">Copy the code</button> <span id="copied" class="drag" role="status"></span>
+</details>
+</div>
+</section>
+<p class="note">Book mode only changes how the page looks on your screen. The lyrics still come from LyricFind, and nothing is saved or sent anywhere else. It's tuned to LyricFind's song pages, so if they redesign the site it may need an update.</p>
+</main>
+<script>
+{
+const a=document.getElementById('bm');
+const code=document.getElementById('code');
+code.value=a.getAttribute('href');
+a.addEventListener('click',e=>{e.preventDefault();document.querySelector('.drag').textContent='Drag it to your bookmarks bar rather than clicking it here.'});
+document.getElementById('copy').addEventListener('click',async()=>{
+  const s=document.getElementById('copied');
+  try{await navigator.clipboard.writeText(code.value);s.textContent='Copied.'}
+  catch(e){code.focus();code.select();s.textContent='Selected. Copy it with your keyboard or the Copy menu.'}
+});
+const g=document.getElementById('lines');
+const st=[[4,170],[4,236],[3,302],[2,352]];
+const w=[.82,.64,.9,.55,.74,.86,.6,.7];
+let k=0;
+g.innerHTML=st.map(([n,y],si)=>Array.from({length:n},(_,i)=>`<rect x="${si===3?76:62}" y="${y+i*14}" width="${Math.round(250*w[k++%8])}" height="6" rx="3" fill="var(--bar)"${si===3?' opacity=".7"':''}/>`).join('')).join('');
+}
+</script>
+</body>
+</html>
